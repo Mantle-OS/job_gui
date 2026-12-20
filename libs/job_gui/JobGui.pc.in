@@ -1,0 +1,12 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@/job_gui
+
+Name: JobGui
+Description: Gui library for Joseph's Odd Builder
+Version: @PROJECT_VERSION@
+Requires: JobCore JobThreads JobIO JobRender harfbuzz
+Libs: -L${libdir} -lJobGui
+Libs.private: -pthread -latomic
+Cflags: -I${includedir}@JOBGUI_PC_INCLUDE_FLAGS@ @JOBGUI_PC_DEFINITIONS@
